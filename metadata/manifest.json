@@ -1,0 +1,20 @@
+{
+  "id": "CFG-0401.001",
+  "name": "sudoers-policy",
+  "submodule_dir": "submodules/CFG-0401.001-sudoers-policy",
+  "repository": "https://github.com/Kdacones94/CFG-0401.001-sudoers-policy.git",
+  "superproject": "https://github.com/Kdacones94/Debian-Systemd-Example-Services.git",
+  "category": "Users, Groups & Auth",
+  "action": "Configure",
+  "subsystem": "04",
+  "task": "01",
+  "variant": "001",
+  "dependencies": [
+    "sudo",
+    "coreutils",
+    "systemd"
+  ],
+  "os": "Debian 13 (Trixie)",
+  "version": "1.0.0",
+  "safe_dry_run": true
+}

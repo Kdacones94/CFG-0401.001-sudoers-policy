@@ -1,0 +1,10 @@
+[Unit]
+Description=Timer for CFG-0401.001-sudoers-policy
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=60
+Persistent=true
+
+[Install]
+WantedBy=timers.target

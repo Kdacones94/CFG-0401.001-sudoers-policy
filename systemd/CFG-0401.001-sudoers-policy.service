@@ -1,0 +1,22 @@
+[Unit]
+Description=CFG-0401.001 Validates and deploys a scoped /etc/sudoers.d drop-in and audits broad NOPASSWD rules.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+SyslogIdentifier=CFG-0401.001
+EnvironmentFile=-/etc/default/CFG-0401.001-sudoers-policy
+ExecStart=/usr/local/sbin/CFG-0401.001-sudoers-policy.sh
+User=root
+Group=root
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/sudoers.d /var/log/CFG-0401.001 /var/lib/CFG-0401.001
+NoNewPrivileges=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target
