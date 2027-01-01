@@ -7,12 +7,13 @@
 # Description: Validates and deploys a scoped /etc/sudoers.d drop-in and audits broad NOPASSWD rules.
 # Safe-DryRun: Yes (--dry-run supported)
 
-set -euo pipefail
+set -Eeuo pipefail
 IFS=$'\n\t'
 
 # --- Readonly Variables ---
 readonly SCRIPT_ID="CFG-0401.001"
 readonly ENV_FILE="/etc/default/CFG-0401.001-sudoers-policy"
+# shellcheck disable=SC2034 # Metadata constant retained for package inventory
 readonly REQUIRED_PACKAGES=(sudo coreutils systemd)
 
 # --- Global Variables ---
@@ -89,7 +90,9 @@ main() {
         TMP_WORK="$(mktemp /tmp/sudoers.XXXXXX)"
         printf '%s ALL=(root) NOPASSWD: %s\n' "${TARGET_USER}" "${ALLOWED_CMDS}" > "${TMP_WORK}"
         visudo -c -f "${TMP_WORK}"
-        [[ "${DRY_RUN}" == "false" ]] && install -o root -g root -m 0440 "${TMP_WORK}" /etc/sudoers.d/90-baseline-least-privilege
+        if [[ "${DRY_RUN}" == "false" ]]; then
+            install -o root -g root -m 0440 "${TMP_WORK}" /etc/sudoers.d/90-baseline-least-privilege
+        fi
     fi
 }
 
